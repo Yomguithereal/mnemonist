@@ -3,7 +3,7 @@
  * ==========================================
  */
 import {
-  BiMap, InverseMap,
+  BiMap, type InverseMap,
   BitSet,
   BitVector,
   BKTree,

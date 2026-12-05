@@ -2,14 +2,13 @@
  * Mnemonist BiMap Typings
  * ========================
  */
-export class InverseMap<K, V> implements Iterable<[K, V]> {
+// NOTE: InverseMap is not exported at runtime, it is only reachable through
+// BiMap#inverse, hence the interface.
+export interface InverseMap<K, V> extends Iterable<[K, V]> {
 
   // Members
   size: number;
   inverse: BiMap<V, K>;
-
-  // Constructor
-  constructor(original: BiMap<K, V>);
 
   // Methods
   clear(): void;
