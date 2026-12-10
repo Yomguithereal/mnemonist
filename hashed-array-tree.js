@@ -167,11 +167,9 @@ HashedArrayTree.prototype.pop = function() {
   if (this.length === 0)
     return;
 
-  var lastBlock = this.blocks[this.blocks.length - 1];
+  var index = --this.length;
 
-  var i = (--this.length) & this.offsetMask;
-
-  return lastBlock[i];
+  return this.blocks[index >> this.blockMask][index & this.offsetMask];
 };
 
 /**

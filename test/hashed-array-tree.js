@@ -111,4 +111,18 @@ describe('HashedArrayTree', function() {
     assert.strictEqual(array.capacity, 32);
     assert.strictEqual(array.length, 30);
   });
+
+  it('should pop the last value when the last allocated block is not full.', function() {
+    var array = new HashedArrayTree(Array, {initialCapacity: 8, blockSize: 4});
+
+    array.push('a');
+    array.push('b');
+    array.push('c');
+    array.push('d');
+
+    assert.strictEqual(array.length, 4);
+    assert.strictEqual(array.pop(), 'd');
+    assert.strictEqual(array.pop(), 'c');
+    assert.strictEqual(array.length, 2);
+  });
 });
