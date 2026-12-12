@@ -181,6 +181,7 @@ describe('MultiSet', function() {
     set.edit('a', 'b');
 
     assert.strictEqual(set.size, 0);
+    assert.strictEqual(set.dimension, 0);
     assert.strictEqual(set.has('a'), false);
     assert.strictEqual(set.has('b'), false);
 
@@ -188,9 +189,13 @@ describe('MultiSet', function() {
     set.edit('a', 'b');
 
     assert.deepStrictEqual(Array.from(set.multiplicities()), [['b', 1]]);
+    assert.strictEqual(set.dimension, 1);
 
     set.add('c');
+    assert.strictEqual(set.dimension, 2);
     set.edit('b', 'c');
+
+    assert.strictEqual(set.dimension, 1);
 
     assert.deepStrictEqual(Array.from(set.multiplicities()), [['c', 2]]);
 
@@ -198,6 +203,7 @@ describe('MultiSet', function() {
 
     assert.deepStrictEqual(Array.from(set.multiplicities()), [['c', 2]]);
     assert.strictEqual(set.size, 2);
+    assert.strictEqual(set.dimension, 1);
   });
 
   it('should be possible to iterate over a set.', function() {
