@@ -5,6 +5,7 @@
 * Fixing `InvertedIndex.forEach`.
 * Fixing `BitVector` initialization wrt `initialCapacity`.
 * Fixing `BitSet/BitVector.select`.
+* Fixing `MultiSet.edit` wrt `dimension`.
 
 ## 0.40.8
 

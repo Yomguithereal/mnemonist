@@ -207,6 +207,7 @@ MultiSet.prototype.edit = function(a, b) {
 
   this.items.set(b, am + bm);
   this.items.delete(a);
+  this.dimension = this.items.size;
 
   return this;
 };
