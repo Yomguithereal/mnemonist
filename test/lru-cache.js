@@ -11,6 +11,62 @@ var assert = require('assert'),
 function makeTests(Cache, name) {
   describe(name, function() {
 
+    var prototypeKeys = ['constructor', 'toString', 'hasOwnProperty', '__proto__'];
+
+    it('should treat absent prototype names as cache misses without changing order.', function() {
+      var cache = new Cache(3);
+
+      prototypeKeys.forEach(function(key) {
+        assert.strictEqual(cache.has(key), false);
+        assert.strictEqual(cache.get(key), undefined);
+        assert.strictEqual(cache.peek(key), undefined);
+      });
+
+      cache.set('a', 1);
+      cache.set('b', 2);
+      cache.set('c', 3);
+
+      prototypeKeys.forEach(function(key) {
+        assert.strictEqual(cache.get(key), undefined);
+        assert.strictEqual(cache.size, 3);
+        assert.deepStrictEqual(Array.from(cache.entries()), [['c', 3], ['b', 2], ['a', 1]]);
+      });
+    });
+
+    it('should store, update and evict prototype names as ordinary keys.', function() {
+      prototypeKeys.forEach(function(key) {
+        var cache = new Cache(2);
+
+        cache.set('first', 1);
+        cache.set(key, 2);
+        assert.strictEqual(cache.size, 2);
+        assert.strictEqual(cache.has(key), true);
+        assert.strictEqual(cache.peek(key), 2);
+        assert.deepStrictEqual(cache.setpop(key, 3), {evicted: false, key: key, value: 2});
+        assert.strictEqual(cache.get('first'), 1);
+        assert.deepStrictEqual(cache.setpop('last', 4), {evicted: true, key: key, value: 3});
+        assert.strictEqual(cache.has(key), false);
+        assert.deepStrictEqual(Array.from(cache.entries()), [['last', 4], ['first', 1]]);
+      });
+    });
+
+    it('should support prototype names after clearing the cache.', function() {
+      var cache = new Cache(2);
+
+      prototypeKeys.forEach(function(key) {
+        cache.set('ordinary', 1);
+        cache.clear();
+        assert.strictEqual(cache.has(key), false);
+        assert.strictEqual(cache.setpop(key, 2), null);
+        assert.strictEqual(cache.get(key), 2);
+        assert.strictEqual(cache.size, 1);
+        assert.deepStrictEqual(Array.from(cache.entries()), [[key, 2]]);
+        cache.clear();
+        assert.strictEqual(cache.size, 0);
+        assert.strictEqual(cache.has(key), false);
+      });
+    });
+
     describe('should throw if given an invalid capacity.', function() {
       [undefined, {}, -1, true, 1.01, Infinity].forEach(function(capacity) {
         it('invalid capacity: ' + capacity, function() {
@@ -236,6 +292,27 @@ function makeTests(Cache, name) {
     });
 
     if ((name === 'LRUCacheWithDelete') || (name === 'LRUMapWithDelete')) {
+
+      ['delete', 'remove'].forEach(function(method) {
+        it('should handle prototype names with ' + method + ' and reuse their slots.', function() {
+          prototypeKeys.forEach(function(key) {
+            var cache = new Cache(3);
+
+            cache.set('ordinary', 1);
+            assert.strictEqual(cache[method](key), method === 'delete' ? false : undefined);
+            assert.strictEqual(cache.size, 1);
+            cache.set(key, 2);
+            cache.set('other', 3);
+            assert.strictEqual(cache.get(key), 2);
+            assert.strictEqual(cache[method](key), method === 'delete' ? true : 2);
+            assert.strictEqual(cache.has(key), false);
+            assert.strictEqual(cache.size, 2);
+            assert.deepStrictEqual(Array.from(cache.entries()), [['other', 3], ['ordinary', 1]]);
+            cache.set(key, 4);
+            assert.deepStrictEqual(Array.from(cache.entries()), [[key, 4], ['other', 3], ['ordinary', 1]]);
+          });
+        });
+      });
 
       it('should be possible to delete keys from a LRU cache.', function() {
         var cache = new Cache(3);

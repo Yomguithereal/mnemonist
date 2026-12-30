@@ -53,7 +53,7 @@ function LRUCache(Keys, Values, capacity) {
   this.size = 0;
   this.head = 0;
   this.tail = 0;
-  this.items = {};
+  this.items = Object.create(null);
 }
 
 /**
@@ -65,7 +65,7 @@ LRUCache.prototype.clear = function() {
   this.size = 0;
   this.head = 0;
   this.tail = 0;
-  this.items = {};
+  this.items = Object.create(null);
 };
 
 /**
