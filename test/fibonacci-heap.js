@@ -55,6 +55,25 @@ describe('FibonacciHeap', function() {
     assert.strictEqual(heap.size, 0);
   });
 
+  it('should drain a larger heap in priority order after consolidation.', function() {
+    var heap = new FibonacciHeap(),
+        values = [],
+        i;
+
+    for (i = 0; i < 2048; i++) {
+      var value = (i * 7919) % 4093;
+      heap.push(value);
+      values.push(value);
+    }
+
+    values.sort(function(a, b) { return a - b; });
+
+    for (i = 0; i < values.length; i++)
+      assert.strictEqual(heap.pop(), values[i]);
+
+    assert.strictEqual(heap.size, 0);
+  });
+
   it('should be possible to create a max heap.', function() {
     var heap = new MaxFibonacciHeap();
 
