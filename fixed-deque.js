@@ -334,7 +334,7 @@ FixedDeque.from = function(iterable, ArrayClass, capacity) {
 
   var deque = new FixedDeque(ArrayClass, capacity);
 
-  if (iterables.isArrayLike(iterable)) {
+  if (iterables.isArrayLike(iterable) && iterable.length <= capacity) {
     var i, l;
 
     for (i = 0, l = iterable.length; i < l; i++)

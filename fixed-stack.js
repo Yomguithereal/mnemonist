@@ -218,7 +218,7 @@ FixedStack.from = function(iterable, ArrayClass, capacity) {
 
   var stack = new FixedStack(ArrayClass, capacity);
 
-  if (iterables.isArrayLike(iterable)) {
+  if (iterables.isArrayLike(iterable) && iterable.length <= capacity) {
     var i, l;
 
     for (i = 0, l = iterable.length; i < l; i++)

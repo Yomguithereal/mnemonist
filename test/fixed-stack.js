@@ -114,6 +114,15 @@ describe('FixedStack', function() {
     assert(stack.toArray() instanceof Uint8Array);
   });
 
+  it('should support non-array iterables and reject values beyond capacity.', function() {
+    var stack = FixedStack.from(new Set([1, 2, 3]), Array, 3);
+    assert.deepStrictEqual(stack.toArray(), [3, 2, 1]);
+
+    assert.throws(function() {
+      FixedStack.from([1, 2, 3, 4, 5], Array, 3);
+    }, /capacity/i);
+  });
+
   it('should be possible to create a stack from an arbitrary iterable.', function() {
     var stack = FixedStack.from([1, 2, 3], Array);
 

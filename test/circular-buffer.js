@@ -273,6 +273,15 @@ describe('CircularBuffer', function() {
     assert(buffer.toArray() instanceof Uint8Array);
   });
 
+  it('should support non-array iterables and respect a smaller capacity.', function() {
+    var buffer = CircularBuffer.from(new Set([1, 2, 3]), Array, 3);
+    assert.deepStrictEqual(buffer.toArray(), [1, 2, 3]);
+
+    buffer = CircularBuffer.from([1, 2, 3, 4, 5], Array, 3);
+    assert.strictEqual(buffer.size, 3);
+    assert.deepStrictEqual(buffer.toArray(), [3, 4, 5]);
+  });
+
   it('should be possible to create a buffer from an arbitrary iterable.', function() {
     var buffer = CircularBuffer.from([1, 2, 3], Array);
 
