@@ -116,7 +116,7 @@ CircularBuffer.from = function(iterable, ArrayClass, capacity) {
 
   var buffer = new CircularBuffer(ArrayClass, capacity);
 
-  if (iterables.isArrayLike(iterable)) {
+  if (iterables.isArrayLike(iterable) && iterable.length <= capacity) {
     var i, l;
 
     for (i = 0, l = iterable.length; i < l; i++)

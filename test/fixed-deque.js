@@ -215,6 +215,15 @@ describe('FixedDeque', function() {
     assert(deque.toArray() instanceof Uint8Array);
   });
 
+  it('should support non-array iterables and reject values beyond capacity.', function() {
+    var deque = FixedDeque.from(new Set([1, 2, 3]), Array, 3);
+    assert.deepStrictEqual(deque.toArray(), [1, 2, 3]);
+
+    assert.throws(function() {
+      FixedDeque.from([1, 2, 3, 4, 5], Array, 3);
+    }, /capacity/i);
+  });
+
   it('should be possible to create a deque from an arbitrary iterable.', function() {
     var deque = FixedDeque.from([1, 2, 3], Array);
 

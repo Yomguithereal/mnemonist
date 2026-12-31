@@ -87,6 +87,7 @@ function toArrayWithIndices(target) {
 /**
  * Exporting.
  */
+exports.forEach = forEach;
 exports.isArrayLike = isArrayLike;
 exports.guessLength = guessLength;
 exports.toArray = toArray;
