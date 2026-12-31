@@ -111,6 +111,9 @@ LinkedList.prototype.shift = function() {
   this.head = node.next;
   this.size--;
 
+  if (!this.size)
+    this.tail = null;
+
   return node.item;
 };
 
