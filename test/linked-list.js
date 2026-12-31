@@ -57,6 +57,19 @@ describe('LinkedList', function() {
     assert.strictEqual(list.first(), list.peek());
   });
 
+  it('should clear the tail when shifting the last item.', function() {
+    var list = new LinkedList();
+    list.push(1);
+
+    assert.strictEqual(list.shift(), 1);
+    assert.strictEqual(list.size, 0);
+    assert.strictEqual(list.first(), undefined);
+    assert.strictEqual(list.last(), undefined);
+
+    list.push(2);
+    assert.strictEqual(list.last(), 2);
+  });
+
   it('should be possible to shift the list.', function() {
     var list = new LinkedList();
 
