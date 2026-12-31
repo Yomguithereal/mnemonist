@@ -172,7 +172,7 @@ function link(heap, y, x) {
  * @param {FibonacciHeap} heap - Target heap.
  */
 function consolidate(heap) {
-  var A = new Array(heap.size),
+  var A = [],
       nodes = consumeLinkedList(heap.root),
       i, l, x, y, d, t;
 
@@ -197,7 +197,7 @@ function consolidate(heap) {
     A[d] = x;
   }
 
-  for (i = 0; i < heap.size; i++) {
+  for (i = 0, l = A.length; i < l; i++) {
     if (A[i] && heap.comparator(A[i].item, heap.min.item) <= 0)
       heap.min = A[i];
   }
